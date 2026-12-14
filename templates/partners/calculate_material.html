@@ -1,0 +1,40 @@
+{% extends 'partners/base.html' %}
+{% block content %}
+<h1 class="mb-4">{{ title }}</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form method="post" class="card p-4">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label">ID типа продукции</label>
+        <select name="product_type_id" class="form-control" required>
+            <option value="">Выберите</option>
+            {% for pt in product_types %}<option value="{{ pt.id }}">{{ pt.id }} - {{ pt.name }} (коэф. {{ pt.coefficient }})</option>{% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">ID типа материала</label>
+        <select name="material_type_id" class="form-control" required>
+            <option value="">Выберите</option>
+            {% for mt in material_types %}<option value="{{ mt.id }}">{{ mt.id }} - {{ mt.name }} (брак {{ mt.defect_percentage }}%)</option>{% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Количество продукции</label>
+        <input type="number" name="quantity" class="form-control" min="1" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Параметр 1</label>
+            <input type="number" step="0.01" name="param1" class="form-control" min="0.01" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Параметр 2</label>
+            <input type="number" step="0.01" name="param2" class="form-control" min="0.01" required>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success" style="background-color: #67BA80;">Рассчитать</button>
+</form>
+{% if result and result != -1 %}
+<div class="alert alert-success mt-4"><strong>Результат:</strong> Для производства требуется {{ result }} единиц материала</div>
+{% endif %}
+{% endblock %}

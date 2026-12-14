@@ -1,0 +1,5 @@
+body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #FFFFFF; }
+.table thead { background-color: #F4E8D3 !important; }
+.btn-success { background-color: #67BA80 !important; border-color: #67BA80 !important; }
+.btn-success:hover { background-color: #5AA870 !important; }
+.card { background-color: #F4E8D3; }

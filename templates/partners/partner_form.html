@@ -1,0 +1,20 @@
+{% extends 'partners/base.html' %}
+{% block content %}
+<h1 class="mb-4">{{ title }}</h1>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="mb-3">
+        <label class="form-label">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+            <div class="text-danger mt-1">{% for error in field.errors %}<small>{{ error }}</small>{% endfor %}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success me-2" style="background-color: #67BA80;">Сохранить</button>
+        <a href="{% url 'partner_list' %}" class="btn btn-secondary" style="background-color: #F4E8D3; color: #333;">Отмена</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+# Виртуальное окружение
+venv/
+env/
+
+# База данных SQLite
+db.sqlite3
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
+
+# Django
+*.pot
+*.mo

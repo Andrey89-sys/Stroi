@@ -1,0 +1,23 @@
+{% extends 'partners/base.html' %}
+{% block content %}
+<h1 class="mb-4">{{ title }}</h1>
+<div class="card mb-4" style="background-color: #F4E8D3;">
+    <div class="card-body">
+        <h5>Партнёр: {{ partner.name }}</h5>
+        <p>Объём продаж: <strong>{{ total_sales }}</strong> руб. | Скидка: <strong style="color: #67BA80;">{{ discount }}%</strong></p>
+    </div>
+</div>
+<table class="table table-striped">
+    <thead style="background-color: #F4E8D3;">
+        <tr><th>Продукция</th><th>Количество</th><th>Дата</th></tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+        <tr><td>{{ sale.product.name }}</td><td>{{ sale.quantity }}</td><td>{{ sale.sale_date|date:"d.m.Y" }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-center">История реализации пуста</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'partner_list' %}" class="btn btn-success" style="background-color: #67BA80;">Назад</a>
+{% endblock %}
